@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Naturiflua Pâtisserie | Cardápio Digital</title>
+        <link rel="preconnect" href="https://googleapis.com">
+        <link rel="preconnect" href="https://gstatic.com" crossorigin>
+        <link href="https://googleapis.com" rel="stylesheet">
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+
+    <body>
+
+        <!-- Cabeçalho Compacto (Zero Rolagem) -->
+        <!-- Cabeçalho -->
+        <header class="header">
+            <div class="container header-grid">
+                <div class="header-left">
+                    <div class="logo-box">
+                        <img src="img/Naturiflua Patisserie.jpg" alt="Naturiflua Pâtisserie" class="brand-logo"
+                            onerror="this.style.display='none'">
+                    </div>
+                </div>
+        
+                <div class="header-center">
+                    <h1 class="brand-title">Naturiflua Pâtisserie</h1>
+                    <p class="brand-slogan">Doçura artesanal que flui suave e marcante</p>
+                    <div class="status-pill">● Encomendas Abertas • Produção Artesanal Sob Pedido</div>
+                </div>
+        
+                <div class="header-right">
+                    <button class="nav-cart-btn" onclick="toggleCartModal()" aria-label="Abrir Sacola">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span class="nav-cart-badge" id="nav-cart-badge">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+      
+        <!-- Vitrine de Produtos -->
+        <main class="container main-content">
+            <section class="intro-box">
+                <h2>Nossos Clássicos Artesanais</h2>
+                <p>Produzidos sob encomenda com ingredientes selecionados. Escolha seus itens abaixo e finalize seu pedido
+                    direto no nosso WhatsApp.</p>
+            </section>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Renderizado via script.js -->
+            </div>
+        </main>
+
+        <!-- Barra Flutuante do Carrinho -->
+        <div class="floating-cart-bar" id="floating-cart-bar" onclick="toggleCartModal()">
+            <div class="container cart-bar-inner">
+                <span id="cart-count-badge">0 itens</span>
+                <strong>Ver Sacola e Finalizar Pedido</strong>
+                <span id="cart-bar-total">R$ 0,00</span>
+            </div>
+        </div>
+
+        <!-- Modal / Gaveta de Checkout -->
+        <div class="modal-overlay" id="cart-modal">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>Sua Sacola Naturiflua</h3>
+                    <button class="close-btn" onclick="toggleCartModal()">✕</button>
+                </div>
+
+                <div class="modal-body">
+                    <div id="cart-items-list" class="cart-items-list"></div>
+
+                    <div class="checkout-form">
+                        <div class="form-group">
+                            <label for="customer-name">Seu Nome *</label>
+                            <input type="text" id="customer-name" placeholder="Ex: Maria Silva" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="delivery-type">Como deseja receber? *</label>
+                            <select id="delivery-type" onchange="toggleAddressField()">
+                                <option value="Retirada na Ponte Rasa (Grátis)">Retirada na Ponte Rasa (Grátis)</option>
+                                <option value="Entrega Zona Leste (Taxa a combinar)">Entrega Zona Leste (Taxa a combinar no
+                                    WhatsApp)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="address-group" style="display: none;">
+                            <label for="customer-address">Endereço Completo com Número e Bairro *</label>
+                            <input type="text" id="customer-address" placeholder="Rua, número, complemento e bairro">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="payment-method">Forma de Pagamento *</label>
+                            <select id="payment-method">
+                                <option value="Pix (50% de sinal — solicitar chave no chat)">Pix (50% de sinal na encomenda)</option>
+                                <option value="Pix Integral (solicitar chave no chat)">Pix Integral (100% antecipado)</option>
+                                <option value="Cartão Crédito/Débito (somente na retirada/entrega)">Cartão Crédito/Débito (somente na
+                                    retirada/entrega)</option>
+                            </select>                              
+                        </div>
+
+                        <div class="form-group">
+                            <label for="order-notes">Observações (opcional)</label>
+                            <textarea id="order-notes" rows="2"
+                                placeholder="Data/horário desejado ou recado de presente..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div class="summary-total">
+                        <span>Subtotal dos Doces:</span>
+                        <strong id="modal-total-value">R$ 0,00</strong>
+                    </div>
+                    <button class="whatsapp-btn" onclick="sendOrderToWhatsApp()">
+                        Enviar Pedido no WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="footer">
+            <div class="container">
+                <p><strong>Naturiflua Pâtisserie</strong> • Ponte Rasa, São Paulo - SP</p>
+                <p class="footer-sub">Contato: (11) 95578-5962 • naturiflua@gmail.com</p>
+            </div>
+        </footer>
+
+        <script src="js/script.js"></script>
+    </body>
+
+</html>

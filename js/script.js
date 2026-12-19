@@ -1,5 +1,5 @@
 // Número oficial do WhatsApp Naturiflua Pâtisserie (DDI + DDD + Número)
-const WHATSAPP_NUMBER = "5511955785962";
+const WHATSAPP_NUMBER = "5511968949698";
 
 // Catálogo com preços blindados pela Ficha Técnica
 const products = [

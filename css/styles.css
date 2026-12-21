@@ -2,15 +2,15 @@
    1. PALETA OFICIAL NATURIFLUA (REGRA 60-30-10) & BASE
 ========================================================= */
 :root {
-    --bg-cream: #FFFFFF;
-    --surface-white: #F7F5EE;
+    --bg-cream: #F7F5EE;
+        --surface-white: #EFE9DC;
+        --border-light: #D8C9A7;
     --forest-green: #1d4231;
     --forest-hover: #143D28;
     --honey-gold: #ba964a;
     --honey-soft: #D5BE84;
     --text-dark: #1E2923;
     --text-muted: #5F665F;
-    --border-light: #D5BE84;
 }
 
 * {

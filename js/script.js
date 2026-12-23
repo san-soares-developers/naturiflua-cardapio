@@ -141,7 +141,7 @@ function sendOrderToWhatsApp() {
     const hh = String(now.getHours()).padStart(2, "0");
     const min = String(now.getMinutes()).padStart(2, "0");
     const orderCode = `NAT - ${dd}/${mm} - ${hh}:${min}`;
-    const emoji = "🌿";
+    const emoji = '\u{1F33F} ';
 
     if (!name) {
         alert("Por favor, informe o seu nome para identificarmos o pedido.");

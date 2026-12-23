@@ -135,6 +135,12 @@ function sendOrderToWhatsApp() {
     const address = document.getElementById("customer-address").value.trim();
     const payment = document.getElementById("payment-method").value;
     const notes = document.getElementById("order-notes").value.trim();
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const hh = String(now.getHours()).padStart(2, "0");
+    const min = String(now.getMinutes()).padStart(2, "0");
+    const orderCode = `NAT-${dd}${mm}-${hh}${min}`;
 
     if (!name) {
         alert("Por favor, informe o seu nome para identificarmos o pedido.");
@@ -147,7 +153,7 @@ function sendOrderToWhatsApp() {
     }
 
     let total = 0;
-    let message = `🌿 *NOVO PEDIDO — NATURIFLUA PÂTISSERIE*\n\n`;
+    let message = `🌿 *PEDIDO #${orderCode} — NATURIFLUA CONFEITARIA*\n\n`;
     message += `*Cliente:* ${name}\n`;
     message += `*Recebimento:* ${delivery}\n`;
     if (delivery.includes("Entrega")) {

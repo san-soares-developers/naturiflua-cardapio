@@ -153,7 +153,8 @@ function sendOrderToWhatsApp() {
     }
 
     let total = 0;
-    let message = `🌿 *PEDIDO #${orderCode} — NATURIFLUA CONFEITARIA*\n\n`;
+    let emoji = `🌿`;
+    let message = `${emoji} *PEDIDO #${orderCode} — NATURIFLUA CONFEITARIA*\n\n`;
     message += `*Cliente:* ${name}\n`;
     message += `*Recebimento:* ${delivery}\n`;
     if (delivery.includes("Entrega")) {

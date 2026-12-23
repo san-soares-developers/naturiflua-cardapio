@@ -141,8 +141,10 @@ function sendOrderToWhatsApp() {
     const hh = String(now.getHours()).padStart(2, "0");
     const min = String(now.getMinutes()).padStart(2, "0");
     const orderCode = `NAT - ${dd}/${mm} - ${hh}:${min}*`;
-    const emoji = "🍫🍪🍰"; // Emojis representando doces
-
+    // Emojis representando doces, PARA SER USADO UM DIA EM PRODUÇÃO, 
+    // MAS NÃO NO MOMENTO PARA NÃO POLUIR O PEDIDO DO CLIENTE 
+    const emoji = "🌿🍫🍪🍰"; 
+    
     if (!name) {
         alert("Por favor, informe o seu nome para identificarmos o pedido.");
         return;
@@ -154,7 +156,7 @@ function sendOrderToWhatsApp() {
     }
 
     let total = 0;
-    let message = `${emoji} *PEDIDO #${orderCode} — NATURIFLUA CONFEITARIA*\n\n`;
+    let message = `*PEDIDO #${orderCode} — NATURIFLUA CONFEITARIA*\n\n`;
     message += `*Cliente:* ${name}\n`;
     message += `*Recebimento:* ${delivery}\n`;
     if (delivery.includes("Entrega")) {
